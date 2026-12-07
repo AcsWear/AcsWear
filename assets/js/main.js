@@ -1,5 +1,5 @@
 const App = {
-    VERSION: '1.9',
+    VERSION: '2.0',
     hashLock: false,
 
     paintIcons(root = document) {
