@@ -25,12 +25,13 @@
                 <span class="brand-name">ACSWEAR</span>
             </a>
             <span class="pill pill-author"><span data-icon="crown" class="crown"></span>by Luffich</span>
-            <span class="pill pill-ver" id="verPill">v2.0</span>
+            <span class="pill pill-ver is-loading" id="verPill" title="Актуальная версия скрипта">v…</span>
             <span class="pill pill-status"><i class="dot"></i><span><span id="pillCount">0</span> аксессуаров</span></span>
+            <button class="pill pill-online is-off" id="pillOnline" type="button" title="Игроков с AcsWear сейчас"><i class="live"></i><span><b id="pillOnlineNum">—</b> онлайн</span></button>
             <div class="topbar-right">
                 <a class="icon-btn" href="https://t.me/rodina_script" target="_blank" rel="noopener" title="Telegram"><span data-icon="send"></span></a>
                 <a class="icon-btn" href="https://vk.com/id565176942" target="_blank" rel="noopener" title="ВКонтакте"><span data-icon="user"></span></a>
-                <a class="btn btn-primary btn-sm" href="https://github.com/AcsWear/AcsWear-Data/raw/refs/heads/main/AcsWear.lua" target="_blank" rel="noopener"><span data-icon="download"></span><span class="hide-sm">Скачать скрипт</span></a>
+                <a class="btn btn-primary btn-sm" data-dl href="https://github.com/AcsWear/AcsWear-Data/raw/refs/heads/main/AcsWear.lua" target="_blank" rel="noopener"><span data-icon="download"></span><span class="hide-sm">Скачать скрипт</span></a>
             </div>
         </header>
 
@@ -46,12 +47,37 @@
                     <div class="stat"><span class="stat-label">Работают</span><span class="stat-val ok" id="stOk">0</span></div>
                     <div class="stat"><span class="stat-label">Не работают</span><span class="stat-val bad" id="stBad">0</span></div>
                     <div class="stat"><span class="stat-label">Слотов</span><span class="stat-val">7</span></div>
+                    <div class="stat"><span class="stat-label">Онлайн</span><span class="stat-val live-val" id="stOnline">—</span></div>
                 </div>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="https://github.com/AcsWear/AcsWear-Data/raw/refs/heads/main/AcsWear.lua" target="_blank" rel="noopener"><span data-icon="download"></span>Скачать AcsWear</a>
+                    <a class="btn btn-primary" data-dl href="https://github.com/AcsWear/AcsWear-Data/raw/refs/heads/main/AcsWear.lua" target="_blank" rel="noopener"><span data-icon="download"></span>Скачать AcsWear</a>
                     <a class="btn btn-soft" href="https://t.me/rodina_script" target="_blank" rel="noopener"><span data-icon="send"></span>Telegram</a>
                     <span class="hero-cmd">В игре: <kbd>/acsw</kbd> → Аксессуары</span>
                 </div>
+            </div>
+        </section>
+
+        <section class="online" id="online">
+            <div class="online-main">
+                <div class="online-head">
+                    <span class="live-badge"><i class="live"></i>LIVE</span>
+                    <span class="online-label">Сейчас в AcsWear</span>
+                </div>
+                <div class="online-num"><span id="onTotal">—</span></div>
+                <p class="online-sub" id="onSub">Загружаем статистику…</p>
+                <div class="online-mix" id="onMix"></div>
+                <div class="online-active" id="onActive"></div>
+                <div class="online-foot">
+                    <span class="online-upd"><span data-icon="clock"></span><span id="onUpd">—</span></span>
+                    <button class="online-refresh" id="onRefresh" title="Обновить" aria-label="Обновить"><span data-icon="refresh"></span></button>
+                </div>
+            </div>
+            <div class="online-servers">
+                <div class="online-servers-head">
+                    <span class="osh-title"><span data-icon="globe"></span>Онлайн по округам</span>
+                    <span class="osh-top" id="onTop"></span>
+                </div>
+                <div class="srv-grid" id="srvGrid"></div>
             </div>
         </section>
 
@@ -114,7 +140,7 @@
         </main>
 
         <footer class="footer">
-            <div class="footer-brand"><span class="footer-logo" data-logo></span><span>AcsWear <b id="footVer">v2.0</b></span></div>
+            <div class="footer-brand"><span class="footer-logo" data-logo></span><span>AcsWear <b id="footVer">v…</b></span></div>
             <div class="footer-links">
                 <a href="https://www.blast.hk/threads/242357/" target="_blank" rel="noopener">BlastHack</a>
                 <a href="https://t.me/rodina_script" target="_blank" rel="noopener">Telegram</a>
@@ -166,6 +192,7 @@
     <script src="data.js"></script>
     <script src="assets/js/icons.js"></script>
     <script src="assets/js/items.js"></script>
+    <script src="assets/js/online.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>
