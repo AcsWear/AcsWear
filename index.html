@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>AcsWear - каталог аксессуаров</title>
-    <meta name="description" content="Каталог аксессуаров скрипта AcsWear: поиск по названию и Model ID, слоты и нерабочие предметы." />
+    <meta name="description" content="Каталог аксессуаров скрипта AcsWear: поиск по названию и Model ID, 11 категорий." />
     <meta name="theme-color" content="#0a0b10" />
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>.sprite{width:80%;max-width:130px;aspect-ratio:1;margin:auto;background-repeat:no-repeat}#modal-img.sprite{width:70%;max-width:220px}</style>
 </head>
 <body>
     <div class="bg-glow" aria-hidden="true"></div>
@@ -41,12 +42,10 @@
             <div class="hero-art"><span class="hero-logo" data-logo></span></div>
             <div class="hero-body">
                 <h1>Каталог аксессуаров</h1>
-                <p class="hero-sub">Все предметы, которые можно надеть через AcsWear. Поиск по названию, Model ID и UID, фильтр по слотам и пометка нерабочих аксессуаров.</p>
+                <p class="hero-sub">Все предметы, которые можно надеть через AcsWear. Поиск по названию, Model ID и UID, фильтр по категориям.</p>
                 <div class="hero-stats">
                     <div class="stat"><span class="stat-label">Всего</span><span class="stat-val" id="stTotal">0</span></div>
-                    <div class="stat"><span class="stat-label">Работают</span><span class="stat-val ok" id="stOk">0</span></div>
-                    <div class="stat"><span class="stat-label">Не работают</span><span class="stat-val bad" id="stBad">0</span></div>
-                    <div class="stat"><span class="stat-label">Слотов</span><span class="stat-val">7</span></div>
+                    <div class="stat"><span class="stat-label">Слотов</span><span class="stat-val">11</span></div>
                     <div class="stat"><span class="stat-label">Онлайн</span><span class="stat-val live-val" id="stOnline">—</span></div>
                 </div>
                 <div class="hero-actions">
@@ -85,10 +84,6 @@
             <aside class="side">
                 <div class="side-title">Слоты</div>
                 <nav class="slots" id="slots"></nav>
-                <div class="note note-warn side-note">
-                    <span data-icon="warn"></span>
-                    <p>Аксессуары с пометкой <b>«Не работает»</b> сейчас не работают в игре. В AcsWear их нельзя надеть, они не выпадают и в «Случайно».</p>
-                </div>
             </aside>
 
             <section class="content">
@@ -106,11 +101,6 @@
                         <input id="search" type="text" autocomplete="off" spellcheck="false" placeholder="Поиск: название, Model ID или UID" />
                         <button class="search-clear" id="searchClear" title="Очистить" aria-label="Очистить"><span data-icon="cross"></span></button>
                     </label>
-                    <div class="segment" id="statusSeg" role="tablist">
-                        <button data-status="all" class="active">Все</button>
-                        <button data-status="ok">Рабочие</button>
-                        <button data-status="bad">Не работают</button>
-                    </div>
                 </div>
 
                 <div class="toolbar toolbar-2">
@@ -164,8 +154,7 @@
             </div>
             <div class="modal-body">
                 <div class="modal-image" id="modalImageBox">
-                    <img id="modal-img" alt="" />
-                    <span class="badge-bad big" id="modalBad"><span data-icon="ban"></span>Не работает</span>
+                    <div id="modal-img" class="sprite"></div>
                     <button class="nav-btn prev" id="prevBtn" title="Предыдущий (←)" aria-label="Предыдущий"><span data-icon="chevl"></span></button>
                     <button class="nav-btn next" id="nextBtn" title="Следующий (→)" aria-label="Следующий"><span data-icon="chevr"></span></button>
                 </div>
@@ -174,7 +163,6 @@
                         <div class="row"><span>Слот</span><b id="modalSlotVal"></b></div>
                         <div class="row"><span>Model ID</span><b id="modal-model" class="accent"></b></div>
                         <div class="row"><span>UID</span><b id="modal-uid"></b></div>
-                        <div class="row"><span>Статус</span><b id="modalStatus"></b></div>
                     </div>
                     <div class="note" id="modalNote"></div>
                     <div class="modal-actions">
@@ -189,9 +177,9 @@
 
     <div class="toasts" id="toasts"></div>
 
-    <script src="data.js"></script>
-    <script src="assets/js/icons.js"></script>
-    <script src="assets/js/items.js"></script>
+    <script src="data.js?v=2"></script>
+    <script src="assets/js/icons.js?v=2"></script>
+    <script src="assets/js/items.js?v=2"></script>
     <script src="assets/js/online.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
