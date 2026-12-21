@@ -1,12 +1,16 @@
 const SLOTS = [
     { id: 'all', name: 'Все аксессуары', short: 'Все', icon: 'grid' },
-    { id: 'Голова', name: 'Голова', num: 1, icon: 'hat' },
-    { id: 'Лицо', name: 'Лицо', num: 2, icon: 'glasses' },
+    { id: 'Над головой', name: 'Над головой', num: 1, icon: 'hat' },
+    { id: 'Голова и лицо', name: 'Голова и лицо', num: 2, icon: 'glasses' },
     { id: 'Рука', name: 'Рука', num: 3, icon: 'watch' },
-    { id: 'Грудь', name: 'Грудь', num: 4, icon: 'necklace' },
+    { id: 'Грудь и шея', name: 'Грудь и шея', num: 4, icon: 'necklace' },
     { id: 'Плечо', name: 'Плечо', num: 5, icon: 'shoulder' },
     { id: 'Спина', name: 'Спина', num: 6, icon: 'backpack' },
-    { id: 'Бронежилет', name: 'Бронежилет', num: 7, icon: 'vest' }
+    { id: 'Бронежилет', name: 'Бронежилет', num: 7, icon: 'vest' },
+    { id: 'Правая обувь', name: 'Правая обувь', num: 8, icon: 'shoeR' },
+    { id: 'Левая обувь', name: 'Левая обувь', num: 9, icon: 'shoeL' },
+    { id: 'Нож', name: 'Нож', num: 10, icon: 'knife' },
+    { id: 'Чемодан', name: 'Чемодан', num: 11, icon: 'case' }
 ];
 
 const ItemsManager = {
@@ -18,6 +22,7 @@ const ItemsManager = {
     ),
 
     items: [],
+    atlas: null,
     filtered: [],
     page: 0,
     perPage: 96,
@@ -49,6 +54,30 @@ const ItemsManager = {
         return many;
     },
 
+    async loadAtlas() {
+        try {
+            const r = await fetch('assets/atlas/atlas.json', { cache: 'no-cache' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            this.atlas = await r.json();
+            this.render();
+            const open = document.getElementById('overlay').classList.contains('open');
+            if (open) this.openModal(this.current);
+        } catch (e) {
+            console.error('Атлас не загружен:', e);
+        }
+    },
+
+    sprite(item) {
+        const a = this.atlas;
+        const e = a && a.items[String(item.model)];
+        if (!e) return `background-image:url('${this.PLACEHOLDER.replace(/'/g, '%27')}');background-size:contain`;
+        const p = a.pages[e[0]];
+        const cols = p.w / a.cell, rows = p.h / a.cell;
+        const x = cols > 1 ? e[1] / (cols - 1) * 100 : 0;
+        const y = rows > 1 ? e[2] / (rows - 1) * 100 : 0;
+        return `background-image:url('assets/atlas/${p.file}?v=${p.sha}');background-size:${cols * 100}% ${rows * 100}%;background-position:${x}% ${y}%`;
+    },
+
     load() {
         let raw = [];
         try {
@@ -58,15 +87,11 @@ const ItemsManager = {
         }
         this.items = raw.map((it, i) => {
             const name = String(it.name ?? '').trim();
-            const broken = it.broken === true || /\[?\s*не\s*раб/i.test(name);
-            let slot = it.slot;
-            if (!slot && String(it.UID || '').startsWith('armour')) slot = 'Бронежилет';
             return {
                 ...it,
-                name: name.replace(/\s*\[[^\]]*не\s*раб[^\]]*\]\s*/i, '').trim(),
+                name,
                 UID: String(it.UID ?? ''),
-                slot: slot || 'Другое',
-                broken,
+                slot: it.slot || 'Другое',
                 _i: i,
                 _n: this.norm(name)
             };
@@ -74,16 +99,16 @@ const ItemsManager = {
         this.renderSlots();
         this.renderStats();
         this.apply(false);
+        this.loadAtlas();
     },
 
     counts() {
         const c = {};
-        for (const s of SLOTS) c[s.id] = { all: 0, bad: 0 };
+        for (const s of SLOTS) c[s.id] = { all: 0 };
         for (const it of this.items) {
             for (const key of ['all', it.slot]) {
-                if (!c[key]) c[key] = { all: 0, bad: 0 };
+                if (!c[key]) c[key] = { all: 0 };
                 c[key].all++;
-                if (it.broken) c[key].bad++;
             }
         }
         return c;
@@ -91,10 +116,7 @@ const ItemsManager = {
 
     renderStats() {
         const total = this.items.length;
-        const bad = this.items.filter(i => i.broken).length;
         document.getElementById('stTotal').textContent = total;
-        document.getElementById('stOk').textContent = total - bad;
-        document.getElementById('stBad').textContent = bad;
         document.getElementById('pillCount').textContent = total;
     },
 
@@ -103,7 +125,7 @@ const ItemsManager = {
         const c = this.counts();
         nav.innerHTML = '';
         for (const s of SLOTS) {
-            const cnt = c[s.id] || { all: 0, bad: 0 };
+            const cnt = c[s.id] || { all: 0 };
             const b = document.createElement('button');
             b.className = 'slot' + (this.state.slot === s.id ? ' active' : '');
             b.dataset.slot = s.id;
@@ -139,14 +161,12 @@ const ItemsManager = {
     },
 
     apply(resetPage = true) {
-        const { slot, status, sort } = this.state;
+        const { slot, sort } = this.state;
         const q = this.norm(this.state.query);
         const isNum = /^\d+$/.test(q);
 
         let list = this.items.filter(it => {
             if (slot !== 'all' && it.slot !== slot) return false;
-            if (status === 'ok' && it.broken) return false;
-            if (status === 'bad' && !it.broken) return false;
             if (!q) return true;
             return it._n.includes(q) ||
                 this.norm(it.UID).includes(q) ||
@@ -157,7 +177,7 @@ const ItemsManager = {
         const byName = (a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base', numeric: true });
         if (sort === 'name') list.sort(byName);
         else if (sort === 'model') list.sort((a, b) => Number(a.model) - Number(b.model));
-        else list.sort((a, b) => (this.slotIndex(a.slot) - this.slotIndex(b.slot)) || (a.broken - b.broken) || byName(a, b));
+        else list.sort((a, b) => (this.slotIndex(a.slot) - this.slotIndex(b.slot)) || byName(a, b));
 
         if (isNum) {
             list.sort((a, b) => (String(b.model) === q) - (String(a.model) === q));
@@ -179,18 +199,13 @@ const ItemsManager = {
         return this.esc(name.slice(0, idx)) + '<mark>' + this.esc(name.slice(idx, idx + q.length)) + '</mark>' + this.esc(name.slice(idx + q.length));
     },
 
-    getItemImage(item) {
-        if (item.img != null && item.img !== '') return `assets/images/items/${item.img}.png`;
-        return this.PLACEHOLDER;
-    },
-
     renderHead() {
         const s = this.slotOf(this.state.slot) || SLOTS[0];
         document.getElementById('headIcon').innerHTML = Icons.svg(s.icon);
         document.getElementById('headTitle').textContent = s.id === 'all' ? 'Все аксессуары' : `Слот ${s.num}: ${s.name}`;
-        const c = this.counts()[s.id] || { all: 0, bad: 0 };
+        const c = this.counts()[s.id] || { all: 0 };
         const p = this.plural(c.all, 'предмет', 'предмета', 'предметов');
-        document.getElementById('headSub').textContent = `${c.all} ${p}` + (c.bad ? ` · ${c.bad} не работают` : ' · все работают');
+        document.getElementById('headSub').textContent = `${c.all} ${p}`;
         const n = this.filtered.length;
         document.getElementById('found').innerHTML = `Найдено: <b>${n}</b>`;
     },
@@ -215,14 +230,13 @@ const ItemsManager = {
         pageItems.forEach((item, k) => {
             const slot = this.slotOf(item.slot);
             const card = document.createElement('div');
-            card.className = 'card' + (item.broken ? ' broken' : '');
+            card.className = 'card';
             card.tabIndex = 0;
             card.style.animationDelay = Math.min(k, 24) * 12 + 'ms';
             card.innerHTML = `
                 <div class="card-img">
-                    <img loading="lazy" decoding="async" alt="${this.esc(item.name)}" src="${this.getItemImage(item)}">
+                    <div class="sprite" role="img" aria-label="${this.esc(item.name)}" style="${this.sprite(item)}"></div>
                     <span class="chip-id">ID ${this.esc(item.model)}</span>
-                    ${item.broken ? `<span class="badge-bad">${Icons.svg('ban')}Не работает</span>` : ''}
                 </div>
                 <div class="card-body">
                     <h3 class="card-name" title="${this.esc(item.name)}">${this.highlight(item.name)}</h3>
@@ -231,8 +245,6 @@ const ItemsManager = {
                         <span class="card-uid">${this.esc(item.UID)}</span>
                     </div>
                 </div>`;
-            const img = card.querySelector('img');
-            img.addEventListener('error', () => { if (img.src !== this.PLACEHOLDER) img.src = this.PLACEHOLDER; }, { once: true });
             const open = () => this.openModal(start + k);
             card.addEventListener('click', open);
             card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -249,7 +261,7 @@ const ItemsManager = {
             <div class="empty-state">
                 ${Icons.svg('search')}
                 <h3>Ничего не найдено</h3>
-                <p>${q ? `По запросу «${this.esc(q)}» в этом разделе пусто. Попробуйте другой слот или фильтр «Все».` : 'В этом разделе нет предметов с выбранным фильтром.'}</p>
+                <p>${q ? `По запросу «${this.esc(q)}» в этом разделе пусто. Попробуйте другой слот.` : 'В этом разделе пока нет предметов.'}</p>
             </div>`;
     },
 
@@ -299,29 +311,13 @@ const ItemsManager = {
         document.getElementById('modal-model').textContent = item.model;
         document.getElementById('modal-uid').textContent = item.UID || '—';
 
-        const st = document.getElementById('modalStatus');
-        st.textContent = item.broken ? 'Не работает' : 'Работает';
-        st.className = item.broken ? 'bad' : 'ok';
-
-        const note = document.getElementById('modalNote');
-        if (item.broken) {
-            note.className = 'note note-bad';
-            note.innerHTML = `${Icons.svg('ban')}<p>Этот аксессуар <b>сейчас не работает</b> в игре. В AcsWear он заблокирован: его нельзя надеть вручную и он не выпадает в «Случайно».</p>`;
-        } else {
-            const where = slot && slot.num ? `слот «${this.esc(slot.name)}»` : 'нужный слот';
-            note.className = 'note';
-            note.innerHTML = `${Icons.svg('info')}<p>Как надеть: <b>/acsw</b> → Аксессуары → ${where} → найдите по названию или по ID <b>${this.esc(item.model)}</b>.</p>`;
-        }
+        const where = slot && slot.num ? `слот «${this.esc(slot.name)}»` : 'нужный слот';
+        document.getElementById('modalNote').innerHTML = `${Icons.svg('info')}<p>Как надеть: <b>/acsw</b> → Аксессуары → ${where} → найдите по названию или по ID <b>${this.esc(item.model)}</b>.</p>`;
 
         const desc = document.getElementById('modal-desc');
         desc.textContent = item.description && String(item.description).trim() ? item.description : '';
 
-        const box = document.getElementById('modalImageBox');
-        box.classList.toggle('broken', item.broken);
-        const img = document.getElementById('modal-img');
-        img.onerror = () => { img.onerror = null; img.src = this.PLACEHOLDER; };
-        img.src = this.getItemImage(item);
-        img.alt = item.name;
+        document.getElementById('modal-img').style.cssText = this.sprite(item);
 
         document.getElementById('prevBtn').disabled = index <= 0;
         document.getElementById('nextBtn').disabled = index >= this.filtered.length - 1;
