@@ -48,7 +48,7 @@ const App = {
         if (this.hashLock) return;
         const s = ItemsManager.state;
         const p = new URLSearchParams();
-        if (typeof Gallery !== 'undefined' && Gallery.open) p.set('view', 'gallery');
+        if (typeof Gallery !== 'undefined' && Gallery.open) p.set('view', Gallery.view);
         if (s.slot !== 'all') p.set('slot', s.slot);
         if (s.status !== 'all') p.set('status', s.status);
         if (s.query.trim()) p.set('q', s.query.trim());

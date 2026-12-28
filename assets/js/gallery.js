@@ -104,23 +104,27 @@ const Gallery = {
         document.getElementById('galMore').hidden = !this.more;
     },
 
-    show(open) {
-        this.open = open;
-        document.body.classList.toggle('view-gallery', open);
-        document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', (b.dataset.view === 'gallery') === open));
-        if (!open) ItemsManager.apply(false);
+    show(view) {
+        this.view = view;
+        this.open = view !== 'catalog';
+        document.body.classList.remove('view-gallery', 'view-skins', 'view-build', 'view-sets', 'view-alt');
+        if (this.open) document.body.classList.add('view-' + view, 'view-alt');
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+        if (!this.open) ItemsManager.apply(false);
         App.saveHash();
-        if (open && !this.list.length) this.load();
+        if (view === 'gallery' && !this.list.length) this.load();
+        Tools.show(view);
     },
 
     async init(view) {
         for (const x of ItemsManager.items) { this.byCid[x.img] = x; }
-        document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => this.show(b.dataset.view === 'gallery')));
+        document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => this.show(b.dataset.view)));
         document.getElementById('galSearch').addEventListener('input', () => this.render());
         document.getElementById('galSort').addEventListener('change', e => { this.sort = e.target.value; this.load(); });
         document.getElementById('galReload').addEventListener('click', () => this.load());
         document.getElementById('galMore').addEventListener('click', () => { this.page++; this.load(false); });
         try { this.skins = await (await fetch('assets/atlas/skins.json', { cache: 'no-cache' })).json(); } catch (e) {}
-        if (view === 'gallery') this.show(true);
+        Tools.init();
+        if (['gallery', 'skins', 'build', 'sets'].includes(view)) this.show(view);
     }
 };

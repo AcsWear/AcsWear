@@ -1152,3 +1152,28 @@ button.cell:hover, button.cell:focus-visible { border-color: var(--accent); }
 .gal-note { text-align: center; color: var(--muted); }
 #galMore { display: block; margin: 14px auto; }
 #galMore[hidden] { display: none; }
+
+.tabs { overflow-x: auto; }
+.tabs button { white-space: nowrap; }
+#skins, #build, #sets, .view-alt .hero, .view-alt .online, .view-alt .layout { display: none; }
+.view-skins #skins, .view-build #build, .view-sets #sets { display: block; }
+.skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.skin { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.skin-img { width: 96px; aspect-ratio: 2 / 3; margin: auto; }
+.skin-use { background: none; color: var(--muted); }
+.gal-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 760px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+.builder .skin-img { margin: 0 auto; }
+.builder input, .builder textarea { width: 100%; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 9px 11px; font: inherit; }
+.builder textarea { resize: vertical; word-break: break-all; }
+.cell.sel { border: 2px solid var(--accent); opacity: 1; }
+button.cell.off { cursor: pointer; }
+.pick-list { max-height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.pick { display: flex; align-items: center; gap: 10px; text-align: left; flex: none; background: var(--card-2); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 5px 8px; font: inherit; cursor: pointer; }
+.pick.sel { border-color: var(--accent); }
+.pick .sprite { width: 44px; margin: 0; flex: none; }
+.set-parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.set-parts li { display: flex; gap: 10px; align-items: center; }
+.set-parts .cell { width: 48px; flex: none; }
+.set-parts small { display: block; color: var(--muted); }

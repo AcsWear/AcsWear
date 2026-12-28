@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
     <style>.sprite{width:80%;max-width:130px;aspect-ratio:1;margin:auto;background-repeat:no-repeat}#modal-img.sprite{width:70%;max-width:220px}</style>
 </head>
 <body>
@@ -36,7 +36,7 @@
             </div>
         </header>
 
-        <nav class="tabs"><button type="button" class="active" data-view="catalog">Каталог</button><button type="button" data-view="gallery">Галерея</button></nav>
+        <nav class="tabs"><button type="button" class="active" data-view="catalog">Каталог</button><button type="button" data-view="gallery">Галерея</button><button type="button" data-view="sets">Комплекты</button><button type="button" data-view="build">Конструктор</button><button type="button" data-view="skins">Скины</button></nav>
 
         <section id="gallery">
             <div class="gal-bar">
@@ -47,6 +47,34 @@
             <div class="looks" id="looks"></div>
             <p class="gal-note" id="galNote"></p>
             <button class="btn btn-soft" id="galMore" type="button" hidden>Показать ещё</button>
+        </section>
+
+        <section id="sets">
+            <div class="gal-bar"><div class="select"><span data-icon="sort"></span><select id="setQuality" aria-label="Качество"><option value="parts">Легендарные</option><option value="common">Обычные</option><option value="junk">Хлам</option></select></div></div>
+            <div class="looks" id="setGrid"></div>
+        </section>
+
+        <section id="build">
+            <div class="builder">
+                <div class="look">
+                    <div class="skin-img" id="buildSkinImg"></div>
+                    <label>ID скина<input id="buildSkin" type="number" inputmode="numeric"></label>
+                    <div class="look-slots" id="buildSlots"></div>
+                    <label>Код пресета<textarea id="buildCode" rows="4" readonly></textarea></label>
+                    <footer><button class="btn btn-primary btn-sm" id="buildCopy" type="button">Скопировать пресет</button><button class="btn btn-soft btn-sm" id="buildClear" type="button">Очистить</button></footer>
+                </div>
+                <div class="look">
+                    <h3 id="pickTitle"></h3>
+                    <input id="pickSearch" type="text" autocomplete="off" placeholder="Название или Model ID">
+                    <div class="pick-list" id="pickList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skins">
+            <div class="gal-bar"><label class="search"><span data-icon="search"></span><input id="skinSearch" type="text" inputmode="numeric" autocomplete="off" placeholder="ID скина"></label></div>
+            <div class="skin-grid" id="skinGrid"></div>
+            <div class="gal-pager"><button class="btn btn-soft btn-sm" id="skinPrev" type="button">Назад</button><span id="skinInfo"></span><button class="btn btn-soft btn-sm" id="skinNext" type="button">Дальше</button></div>
         </section>
 
         <section class="hero">
@@ -190,11 +218,13 @@
 
     <div class="toasts" id="toasts"></div>
 
-    <script src="data.js?v=3"></script>
-    <script src="assets/js/icons.js?v=3"></script>
-    <script src="assets/js/items.js?v=3"></script>
-    <script src="assets/js/online.js?v=3"></script>
-    <script src="assets/js/gallery.js?v=3"></script>
-    <script src="assets/js/main.js?v=3"></script>
+    <script src="data.js?v=4"></script>
+    <script src="assets/js/icons.js?v=4"></script>
+    <script src="assets/js/items.js?v=4"></script>
+    <script src="assets/js/online.js?v=4"></script>
+    <script src="assets/js/sets.js?v=4"></script>
+    <script src="assets/js/tools.js?v=4"></script>
+    <script src="assets/js/gallery.js?v=4"></script>
+    <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
