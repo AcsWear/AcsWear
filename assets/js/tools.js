@@ -23,13 +23,13 @@ const Tools = {
 
     skins() {
         const all = Object.keys(Gallery.skins?.items || {});
-        const q = this.$('skinSearch').value.trim();
-        const list = all.filter(id => id.includes(q));
+        const q = ItemsManager.norm(this.$('skinSearch').value);
+        const list = all.filter(id => id.includes(q) || ItemsManager.norm(Gallery.skinName(id)).includes(q));
         const pages = Math.max(1, Math.ceil(list.length / 60));
         this.skinPage = Math.min(this.skinPage, pages - 1);
         this.$('skinGrid').innerHTML = list.slice(this.skinPage * 60, (this.skinPage + 1) * 60).map(id =>
-            `<div class="skin"><div class="skin-img" style="${Gallery.skinStyle(id)}"></div><button class="btn btn-soft btn-sm" data-copy="${id}" title="Скопировать ID">ID ${id}</button><button class="btn btn-sm skin-use" data-use="${id}">В конструктор</button></div>`).join('');
-        this.$('skinInfo').textContent = list.length ? `${this.skinPage + 1} из ${pages}` : all.length ? 'Скина с таким ID нет' : 'Список скинов не загрузился';
+            `<div class="skin"><div class="skin-img" style="${Gallery.skinStyle(id)}"></div><b class="skin-name">${ItemsManager.esc(Gallery.skinName(id))}</b><button class="btn btn-soft btn-sm" data-copy="${id}" title="Скопировать ID">ID ${id}</button><button class="btn btn-sm skin-use" data-use="${id}">В конструктор</button></div>`).join('');
+        this.$('skinInfo').textContent = list.length ? `${this.skinPage + 1} из ${pages}` : all.length ? 'Такого скина нет' : 'Список скинов не загрузился';
         this.$('skinPrev').disabled = this.skinPage === 0;
         this.$('skinNext').disabled = this.skinPage >= pages - 1;
     },
@@ -37,6 +37,7 @@ const Tools = {
     build() {
         this.$('buildSlots').innerHTML = SLOTS.slice(1).map((s, k) => this.cell(this.picked[k + 1], k + 1)).join('');
         this.$('buildSkin').value = this.skin;
+        this.$('buildSkinName').textContent = Gallery.skinName(this.skin);
         this.$('buildSkinImg').style.cssText = Gallery.skinStyle(this.skin);
         this.$('buildCode').value = this.code(this.picked);
         this.pick();

@@ -34,6 +34,11 @@ const Gallery = {
         return { items, skin: Number(p[11]) % 100000 };
     },
 
+    skinName(id) {
+        this.names ||= new Map((this.skins?.list || []).map(e => [Number(e[0]), e[1]]));
+        return this.names.get(Number(id)) || 'Скин ' + id;
+    },
+
     skinStyle(id) {
         const a = this.skins, e = a && a.items[id];
         if (!e) return '';
@@ -74,14 +79,14 @@ const Gallery = {
             const look = this.parse(l.c);
             if (!look) continue;
             const title = this.text(l.t), nick = this.text(l.n);
-            const hay = ItemsManager.norm([title, nick, look.skin, ...look.items.map(x => x && x.name)].join(' '));
+            const hay = ItemsManager.norm([title, nick, look.skin, this.skinName(look.skin), ...look.items.map(x => x && x.name)].join(' '));
             if (q && !hay.includes(q)) continue;
             const el = document.createElement('article');
             el.className = 'look';
             el.innerHTML = `
                 <header><span data-icon="user"></span><div><h3>${esc(title)}</h3><p>${esc(nick)}, ${new Date(l.ts * 1000).toLocaleDateString('ru-RU')}</p></div><span class="look-likes" title="Лайки из игры">${Icons.svg('heart')}${Number(l.l) || 0}</span></header>
                 <div class="look-body">
-                    <div class="look-skin"><div style="${this.skinStyle(look.skin)}"></div><span>Скин ${look.skin}</span></div>
+                    <div class="look-skin"><div style="${this.skinStyle(look.skin)}"></div><span>${esc(this.skinName(look.skin))}</span><span>ID ${look.skin}</span></div>
                     <div class="look-slots">${look.items.map((it, i) => it
                         ? `<button class="cell" data-i="${i}" title="${esc(SLOTS[i + 1].name)}: ${esc(it.name)}"><span class="sprite" style="${ItemsManager.sprite(it)}"></span></button>`
                         : `<span class="cell off" title="${esc(SLOTS[i + 1].name)}: пусто">${Icons.svg(SLOTS[i + 1].icon)}</span>`).join('')}</div>
@@ -123,7 +128,7 @@ const Gallery = {
         document.getElementById('galSort').addEventListener('change', e => { this.sort = e.target.value; this.load(); });
         document.getElementById('galReload').addEventListener('click', () => this.load());
         document.getElementById('galMore').addEventListener('click', () => { this.page++; this.load(false); });
-        try { this.skins = await (await fetch('assets/atlas/skins.json', { cache: 'no-cache' })).json(); } catch (e) {}
+        try { this.skins = await (await fetch('assets/atlas/skins.json', { cache: 'no-cache' })).json(); this.names = null; } catch (e) {}
         Tools.init();
         if (['gallery', 'skins', 'build', 'sets'].includes(view)) this.show(view);
     }

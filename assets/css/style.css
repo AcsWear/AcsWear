@@ -1177,3 +1177,5 @@ button.cell.off { cursor: pointer; }
 .set-parts li { display: flex; gap: 10px; align-items: center; }
 .set-parts .cell { width: 48px; flex: none; }
 .set-parts small { display: block; color: var(--muted); }
+.skin-name { text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+.look-skin span { text-align: center; padding: 0 4px; overflow-wrap: anywhere; }
