@@ -48,6 +48,7 @@ const App = {
         if (this.hashLock) return;
         const s = ItemsManager.state;
         const p = new URLSearchParams();
+        if (typeof Gallery !== 'undefined' && Gallery.open) p.set('view', 'gallery');
         if (s.slot !== 'all') p.set('slot', s.slot);
         if (s.status !== 'all') p.set('status', s.status);
         if (s.query.trim()) p.set('q', s.query.trim());
@@ -86,10 +87,12 @@ const App = {
         Online.init();
 
         this.hashLock = true;
+        const view = new URLSearchParams(location.hash.slice(1)).get('view');
         const openUid = this.readHash();
         this.syncControls();
         ItemsManager.load();
         this.hashLock = false;
+        Gallery.init(view);
         if (openUid) {
             const i = ItemsManager.filtered.findIndex(it => it.UID === openUid);
             if (i >= 0) {
@@ -170,7 +173,7 @@ const App = {
                 return;
             }
             const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-            if (e.key === '/' && !typing) {
+            if (e.key === '/' && !typing && !Gallery.open) {
                 e.preventDefault();
                 search.focus();
                 search.select();

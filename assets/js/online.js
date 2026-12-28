@@ -37,7 +37,7 @@ const Meta = {
 };
 
 const Online = {
-    URL: 'https://acswear-stats.luffichtaro.workers.dev/?servers=1',
+    URLS: ['https://acs.capfight.xyz/', 'https://acswear-stats.luffichtaro.workers.dev/'],
     EVERY: 60000,
     ORDER: [
         { key: 'central', name: 'Центральный', short: 'округ' },
@@ -164,9 +164,16 @@ const Online = {
         const btn = this.el('onRefresh');
         btn.classList.add('spin');
         try {
-            const r = await fetch(this.URL + '&t=' + Date.now(), { cache: 'no-store' });
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            this.render(await r.json());
+            let data = null;
+            for (const base of this.URLS) {
+                try {
+                    const r = await fetch(base + '?servers=1&t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+                    if (r.ok) data = await r.json();
+                } catch (e) {}
+                if (data) break;
+            }
+            if (!data) throw new Error('offline');
+            this.render(data);
         } catch (e) {
             this.fail();
         } finally {

@@ -1122,3 +1122,33 @@ mark { background: rgba(var(--mc), .28); color: #fff; border-radius: 3px; paddin
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.tabs { display: flex; gap: 6px; margin: 0 0 16px; border-bottom: 1px solid var(--line-2); }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: 700 15px Montserrat, sans-serif; padding: 10px 14px; cursor: pointer; }
+.tabs button.active { color: var(--text); border-color: var(--accent); }
+#gallery, .view-gallery .hero, .view-gallery .online, .view-gallery .layout { display: none; }
+.view-gallery #gallery { display: block; }
+.gal-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.gal-bar .search { flex: 1 1 260px; }
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; }
+.look { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.look header { display: flex; align-items: center; gap: 10px; }
+.look header > [data-icon] { color: var(--accent); }
+.look header div { flex: 1; min-width: 0; }
+.look h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.look header p { margin: 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.look-likes { display: flex; gap: 5px; align-items: center; color: var(--accent); font-size: 14px; }
+.look-body { display: grid; grid-template-columns: 96px 1fr; gap: 10px; }
+.look-skin { background: var(--bg-2); border-radius: var(--r-sm); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.look-skin div { width: 80px; aspect-ratio: 2 / 3; }
+.look-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; align-content: start; }
+.cell { aspect-ratio: 1; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card-2); display: grid; place-items: center; padding: 2px; color: var(--dim); }
+button.cell { cursor: pointer; }
+button.cell:hover, button.cell:focus-visible { border-color: var(--accent); }
+.cell.off { border-color: var(--line-2); background: none; opacity: .5; }
+.cell .sprite { width: 100%; }
+.look footer { display: flex; gap: 8px; margin-top: auto; }
+.look footer .btn-primary { flex: 1; }
+.gal-note { text-align: center; color: var(--muted); }
+#galMore { display: block; margin: 14px auto; }
+#galMore[hidden] { display: none; }

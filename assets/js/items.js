@@ -9,8 +9,10 @@ const SLOTS = [
     { id: 'Бронежилет', name: 'Бронежилет', num: 7, icon: 'vest' },
     { id: 'Правая обувь', name: 'Правая обувь', num: 8, icon: 'shoeR' },
     { id: 'Левая обувь', name: 'Левая обувь', num: 9, icon: 'shoeL' },
-    { id: 'Нож', name: 'Нож', num: 10, icon: 'knife' },
-    { id: 'Чемодан', name: 'Чемодан', num: 11, icon: 'case' }
+    { id: 'Нож и оружие', name: 'Нож и оружие', num: 10, icon: 'knife' },
+    { id: 'Чемодан и сумки', name: 'Чемодан и сумки', num: 11, icon: 'case' },
+    { id: 'Наручи и доп.', name: 'Наручи и доп.', num: 12, icon: 'bracer' },
+    { id: 'Пояс и кобура', name: 'Пояс и кобура', num: 13, icon: 'belt' }
 ];
 
 const ItemsManager = {
