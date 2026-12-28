@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=5">
+    <link rel="stylesheet" href="assets/css/style.css?v=6">
     <style>.sprite{width:80%;max-width:130px;aspect-ratio:1;margin:auto;background-repeat:no-repeat}#modal-img.sprite{width:70%;max-width:220px}</style>
 </head>
 <body>
@@ -36,7 +36,7 @@
             </div>
         </header>
 
-        <nav class="tabs"><button type="button" class="active" data-view="catalog">Каталог</button><button type="button" data-view="gallery">Галерея</button><button type="button" data-view="sets">Комплекты</button><button type="button" data-view="build">Конструктор</button><button type="button" data-view="skins">Скины</button></nav>
+        <nav class="tabs"><button type="button" class="active" data-view="catalog">Каталог</button><button type="button" data-view="gallery">Галерея</button><button type="button" data-view="sets">Комплекты</button><button type="button" data-view="build">Конструктор</button><button type="button" data-view="skins">Скины</button><button type="button" data-view="player">Игрок</button></nav>
 
         <section id="gallery">
             <div class="gal-bar">
@@ -76,6 +76,16 @@
             <div class="gal-bar"><label class="search"><span data-icon="search"></span><input id="skinSearch" type="text" autocomplete="off" placeholder="Название или ID скина"></label></div>
             <div class="skin-grid" id="skinGrid"></div>
             <div class="gal-pager"><button class="btn btn-soft btn-sm" id="skinPrev" type="button">Назад</button><span id="skinInfo"></span><button class="btn btn-soft btn-sm" id="skinNext" type="button">Дальше</button></div>
+        </section>
+
+        <section id="player">
+            <div class="gal-bar">
+                <div class="select"><span data-icon="globe"></span><select id="peekSrv" aria-label="Округ"></select></div>
+                <label class="search"><span data-icon="user"></span><input id="peekNick" type="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="Ник игрока, например Ivan_Ivanov"></label>
+                <button class="btn btn-primary" id="peekGo" type="button">Найти образ</button>
+            </div>
+            <p class="gal-note" id="peekNote">Покажем, что надето на игроке, если он сейчас делится образом.</p>
+            <div id="peekResult"></div>
         </section>
 
         <section class="hero">
@@ -219,13 +229,14 @@
 
     <div class="toasts" id="toasts"></div>
 
-    <script src="data.js?v=5"></script>
-    <script src="assets/js/icons.js?v=5"></script>
-    <script src="assets/js/items.js?v=5"></script>
-    <script src="assets/js/online.js?v=5"></script>
-    <script src="assets/js/sets.js?v=5"></script>
-    <script src="assets/js/tools.js?v=5"></script>
-    <script src="assets/js/gallery.js?v=5"></script>
-    <script src="assets/js/main.js?v=5"></script>
+    <script src="data.js?v=6"></script>
+    <script src="assets/js/icons.js?v=6"></script>
+    <script src="assets/js/items.js?v=6"></script>
+    <script src="assets/js/online.js?v=6"></script>
+    <script src="assets/js/sets.js?v=6"></script>
+    <script src="assets/js/tools.js?v=6"></script>
+    <script src="assets/js/player.js?v=6"></script>
+    <script src="assets/js/gallery.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

@@ -1179,3 +1179,8 @@ button.cell.off { cursor: pointer; }
 .set-parts small { display: block; color: var(--muted); }
 .skin-name { text-align: center; font-size: 13px; overflow-wrap: anywhere; }
 .look-skin span { text-align: center; padding: 0 4px; overflow-wrap: anywhere; }
+#player { display: none; }
+.view-player #player { display: block; }
+.peek-card { max-width: 440px; margin: auto; }
+.peek-card h3 { text-align: center; }
+.peek-card .skin-img { margin: 0 auto; }

@@ -112,7 +112,7 @@ const Gallery = {
     show(view) {
         this.view = view;
         this.open = view !== 'catalog';
-        document.body.classList.remove('view-gallery', 'view-skins', 'view-build', 'view-sets', 'view-alt');
+        document.body.classList.remove('view-gallery', 'view-skins', 'view-build', 'view-sets', 'view-player', 'view-alt');
         if (this.open) document.body.classList.add('view-' + view, 'view-alt');
         document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
         if (!this.open) ItemsManager.apply(false);
@@ -130,6 +130,7 @@ const Gallery = {
         document.getElementById('galMore').addEventListener('click', () => { this.page++; this.load(false); });
         try { this.skins = await (await fetch('assets/atlas/skins.json', { cache: 'no-cache' })).json(); this.names = null; } catch (e) {}
         Tools.init();
-        if (['gallery', 'skins', 'build', 'sets'].includes(view)) this.show(view);
+        Player.init();
+        if (['gallery', 'skins', 'build', 'sets', 'player'].includes(view)) this.show(view);
     }
 };
